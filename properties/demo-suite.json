@@ -1,0 +1,17 @@
+{
+  "slug": "demo-suite",
+  "name": "Demo Suite, Floor 22",
+  "address": "1234 Main St, Houston TX",
+  "floorPlanImage": "/floorplans/demo-suite.svg",
+  "imageWidth": 1200,
+  "imageHeight": 800,
+  "northRotationDeg": 0,
+  "pixelsPerMeter": 50,
+  "anchors": [
+    { "id": "entrance",    "label": "Suite Entrance", "x": 200, "y": 150 },
+    { "id": "boardroom",   "label": "Boardroom",      "x": 480, "y": 170 },
+    { "id": "open-office", "label": "Open Office",    "x": 440, "y": 450 },
+    { "id": "break-room",  "label": "Break Room",     "x": 280, "y": 640 },
+    { "id": "office-1",    "label": "Office 1",       "x": 1030, "y": 160 }
+  ]
+}

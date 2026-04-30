@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e6dccd" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="800" fill="#f9f4ec"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+
+  <!-- Outer corridor -->
+  <rect x="0" y="0" width="1200" height="60" fill="#dbe6ee"/>
+  <rect x="0" y="0" width="60" height="800" fill="#dbe6ee"/>
+  <text x="30" y="780" font-family="Georgia,serif" font-size="11" fill="#001C29" transform="rotate(-90 30 780)">Building corridor</text>
+
+  <!-- Suite outline -->
+  <rect x="60" y="60" width="1100" height="700" fill="#f9f4ec" stroke="#001C29" stroke-width="4"/>
+
+  <!-- Reception / lobby -->
+  <rect x="60" y="60" width="280" height="240" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="200" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#001C29">Reception</text>
+  <text x="200" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#001C29" opacity="0.7">Lobby &amp; check-in</text>
+  <!-- Reception desk -->
+  <rect x="100" y="220" width="160" height="40" fill="none" stroke="#001C29" stroke-width="1.5" rx="6"/>
+
+  <!-- Suite door -->
+  <rect x="170" y="56" width="40" height="8" fill="#cfaf6c"/>
+  <text x="190" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#001C29">Entry</text>
+
+  <!-- Boardroom -->
+  <rect x="340" y="60" width="320" height="240" fill="#f1e7d1" stroke="#001C29" stroke-width="2"/>
+  <text x="500" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#001C29">Boardroom</text>
+  <!-- Boardroom table -->
+  <rect x="400" y="200" width="200" height="80" fill="none" stroke="#001C29" stroke-width="1.5" rx="6"/>
+  <!-- chairs -->
+  <g fill="#001C29" opacity="0.4">
+    <circle cx="420" cy="195" r="6"/><circle cx="460" cy="195" r="6"/><circle cx="500" cy="195" r="6"/><circle cx="540" cy="195" r="6"/><circle cx="580" cy="195" r="6"/>
+    <circle cx="420" cy="285" r="6"/><circle cx="460" cy="285" r="6"/><circle cx="500" cy="285" r="6"/><circle cx="540" cy="285" r="6"/><circle cx="580" cy="285" r="6"/>
+  </g>
+
+  <!-- Conference rooms -->
+  <rect x="660" y="60" width="220" height="120" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="770" y="125" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#001C29">Conf A</text>
+
+  <rect x="660" y="180" width="220" height="120" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="770" y="245" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#001C29">Conf B</text>
+
+  <!-- Private offices right side, top to bottom -->
+  <rect x="880" y="60" width="280" height="160" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="1020" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#001C29">Office 1</text>
+
+  <rect x="880" y="220" width="280" height="160" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="1020" y="305" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#001C29">Office 2</text>
+
+  <rect x="880" y="380" width="280" height="160" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="1020" y="465" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#001C29">Office 3</text>
+
+  <rect x="880" y="540" width="280" height="220" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="1020" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#001C29">Office 4</text>
+
+  <!-- Open office -->
+  <rect x="60" y="300" width="820" height="240" fill="#dbe6ee" stroke="#001C29" stroke-width="2"/>
+  <text x="470" y="425" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#001C29">Open Office</text>
+  <!-- Desk clusters -->
+  <g fill="none" stroke="#001C29" stroke-width="1">
+    <rect x="100" y="340" width="180" height="40" rx="3"/>
+    <rect x="100" y="460" width="180" height="40" rx="3"/>
+    <rect x="320" y="340" width="180" height="40" rx="3"/>
+    <rect x="320" y="460" width="180" height="40" rx="3"/>
+    <rect x="540" y="340" width="180" height="40" rx="3"/>
+    <rect x="540" y="460" width="180" height="40" rx="3"/>
+  </g>
+  <g fill="#001C29" opacity="0.3">
+    <circle cx="135" cy="335" r="4"/><circle cx="175" cy="335" r="4"/><circle cx="215" cy="335" r="4"/><circle cx="255" cy="335" r="4"/>
+    <circle cx="355" cy="335" r="4"/><circle cx="395" cy="335" r="4"/><circle cx="435" cy="335" r="4"/><circle cx="475" cy="335" r="4"/>
+    <circle cx="575" cy="335" r="4"/><circle cx="615" cy="335" r="4"/><circle cx="655" cy="335" r="4"/><circle cx="695" cy="335" r="4"/>
+    <circle cx="135" cy="505" r="4"/><circle cx="175" cy="505" r="4"/><circle cx="215" cy="505" r="4"/><circle cx="255" cy="505" r="4"/>
+    <circle cx="355" cy="505" r="4"/><circle cx="395" cy="505" r="4"/><circle cx="435" cy="505" r="4"/><circle cx="475" cy="505" r="4"/>
+    <circle cx="575" cy="505" r="4"/><circle cx="615" cy="505" r="4"/><circle cx="655" cy="505" r="4"/><circle cx="695" cy="505" r="4"/>
+  </g>
+
+  <!-- Break room -->
+  <rect x="60" y="540" width="400" height="220" fill="#f1e7d1" stroke="#001C29" stroke-width="2"/>
+  <text x="260" y="660" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#001C29">Break Room</text>
+  <!-- table -->
+  <rect x="160" y="680" width="200" height="50" fill="none" stroke="#001C29" stroke-width="1.5" rx="6"/>
+  <!-- counter -->
+  <rect x="80" y="560" width="360" height="30" fill="none" stroke="#001C29" stroke-width="1.5"/>
+
+  <!-- Restrooms -->
+  <rect x="460" y="540" width="120" height="220" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="520" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#001C29">Restrooms</text>
+
+  <!-- IT / Storage -->
+  <rect x="580" y="540" width="120" height="220" fill="#f9f4ec" stroke="#001C29" stroke-width="2"/>
+  <text x="640" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#001C29">IT</text>
+
+  <!-- Kitchenette -->
+  <rect x="700" y="540" width="180" height="220" fill="#f1e7d1" stroke="#001C29" stroke-width="2"/>
+  <text x="790" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#001C29">Kitchen</text>
+  <!-- counter -->
+  <rect x="715" y="560" width="150" height="25" fill="none" stroke="#001C29" stroke-width="1.5"/>
+
+  <!-- North arrow indicator -->
+  <g transform="translate(1110 110)">
+    <circle r="46" fill="#ffffff" stroke="#001C29" stroke-width="2"/>
+    <polygon points="0,-30 10,8 0,2 -10,8" fill="#ec4325"/>
+    <polygon points="0,2 10,8 0,28 -10,8" fill="#001C29" opacity="0.85"/>
+    <text x="0" y="-32" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#001C29">N</text>
+    <text x="0" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#001C29" opacity="0.6">Plan north</text>
+  </g>
+
+  <!-- Brand label -->
+  <text x="74" y="86" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#001C29" opacity="0.5">PARTNERS</text>
+</svg>
