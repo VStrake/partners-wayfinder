@@ -18,7 +18,7 @@
   <!-- Marker wall (north) with a gold tab where the QR goes -->
   <rect x="500" y="40" width="200" height="14" fill="#cfaf6c"/>
   <text x="600" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#001C29" font-weight="bold">MARKER WALL (TAPE QR HERE)</text>
-  <text x="600" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#001C29" opacity="0.7">eye level &middot; centered on wall</text>
+  <text x="600" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#001C29" opacity="0.7">eye level · centered on wall</text>
 
   <!-- Forward / cardinal labels inside the room -->
   <text x="600" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#2D75B2" font-weight="bold">FORWARD</text>
@@ -41,6 +41,6 @@
     <text x="0" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#001C29" opacity="0.7">plan north</text>
   </g>
 
-  <text x="60" y="80" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#001C29" opacity="0.55">PARTNERS &middot; TEST ROOM</text>
-  <text x="60" y="98" font-family="Arial,sans-serif" font-size="11" fill="#001C29" opacity="0.55">40 ft x 30 ft &middot; 30 px / ft</text>
+  <text x="60" y="80" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#001C29" opacity="0.55">PARTNERS · TEST ROOM</text>
+  <text x="60" y="98" font-family="Arial,sans-serif" font-size="11" fill="#001C29" opacity="0.55">40 ft x 30 ft · 30 px / ft</text>
 </svg>
