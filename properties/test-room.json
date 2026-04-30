@@ -8,6 +8,6 @@
   "northRotationDeg": 0,
   "pixelsPerFoot": 30,
   "anchors": [
-    { "id": "marker", "label": "Marker Wall", "x": 600, "y": 150, "facingDeg": 0 }
+    { "id": "marker", "label": "You are here", "x": 600, "y": 500, "facingDeg": 0 }
   ]
 }

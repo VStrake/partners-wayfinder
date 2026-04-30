@@ -1,5 +1,9 @@
 // TODO: add password auth before exposing this page in production.
 import QRCode from 'qrcode';
+import { savePreviewProperty, type Property, type Anchor } from '../lib/properties';
+
+const DRAFT_KEY = 'wayfinder:admin-draft';
+const DRAFT_IMAGE_KEY = 'wayfinder:admin-draft-image';
 
 interface AnchorDraft {
   id: string;
@@ -115,8 +119,14 @@ export function renderAdmin(root: HTMLElement, _params?: URLSearchParams): void 
         </section>
 
         <section id="qr-section" class="bg-white border border-steel rounded p-4 mb-5 hidden">
-          <h3 class="font-serif text-lg mb-3">4. Export</h3>
+          <h3 class="font-serif text-lg mb-3">4. Preview &amp; export</h3>
+          <p class="text-xs text-midnight/70 mb-3">
+            <strong>Preview tour</strong> opens the prospect view of this floor plan in your
+            browser without committing anything. Use it to sanity-check anchors before printing
+            QR codes.
+          </p>
           <div class="flex flex-wrap gap-2 mb-4">
+            <button id="preview-tour" class="btn-primary" style="background:#2D75B2; color:#fff;">Preview tour &rarr;</button>
             <button id="export-json" class="btn-primary">Download property JSON</button>
             <button id="export-image" class="btn-primary">Download converted image</button>
             <button id="export-print" class="btn-primary">Print QR sheet</button>
@@ -143,6 +153,7 @@ export function renderAdmin(root: HTMLElement, _params?: URLSearchParams): void 
 
   const qrSection      = document.getElementById('qr-section')   as HTMLElement;
   const qrGrid         = document.getElementById('qr-grid')      as HTMLElement;
+  const previewBtn     = document.getElementById('preview-tour') as HTMLButtonElement;
   const exportJsonBtn  = document.getElementById('export-json')  as HTMLButtonElement;
   const exportImageBtn = document.getElementById('export-image') as HTMLButtonElement;
   const exportPrintBtn = document.getElementById('export-print') as HTMLButtonElement;
@@ -184,6 +195,8 @@ export function renderAdmin(root: HTMLElement, _params?: URLSearchParams): void 
 
   resetBtn.addEventListener('click', () => {
     if (!confirm('Start over? You will lose any unsaved anchors and form values.')) return;
+    sessionStorage.removeItem(DRAFT_KEY);
+    sessionStorage.removeItem(DRAFT_IMAGE_KEY);
     location.hash = '#/admin';
     location.reload();
   });
@@ -227,6 +240,7 @@ export function renderAdmin(root: HTMLElement, _params?: URLSearchParams): void 
       uploadStatus.textContent = `Loaded ${width} x ${height} px. Tap on the plan to drop anchors.`;
       uploadStatus.style.color = '#2D75B2';
       renderQrSection();
+      saveDraft();
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       uploadStatus.textContent = `Could not load this file: ${msg}`;
@@ -255,6 +269,7 @@ export function renderAdmin(root: HTMLElement, _params?: URLSearchParams): void 
     }).join('');
     anchorCount.textContent = String(draft.anchors.length);
     renderQrSection();
+    saveDraft();
   }
 
   let dragIndex = -1;
@@ -390,6 +405,83 @@ export function renderAdmin(root: HTMLElement, _params?: URLSearchParams): void 
   });
 
   exportPrintBtn.addEventListener('click', () => openPrintWindow(draft));
+
+  previewBtn.addEventListener('click', () => {
+    if (!draft.slug || draft.anchors.length === 0 || !convertedImageDataUrl) {
+      alert('Place at least one anchor first.');
+      return;
+    }
+    const property: Property = {
+      slug: 'preview',
+      name: draft.name || 'Preview',
+      address: draft.address,
+      floorPlanImage: 'preview',
+      imageWidth: draft.imageWidth,
+      imageHeight: draft.imageHeight,
+      northRotationDeg: draft.northRotationDeg,
+      pixelsPerFoot: draft.pixelsPerFoot,
+      anchors: draft.anchors.map(a => ({
+        id: a.id, label: a.label, x: a.x, y: a.y,
+        ...(a.facingDeg ? { facingDeg: a.facingDeg } : {})
+      })) as Anchor[]
+    };
+    try {
+      savePreviewProperty(property, convertedImageDataUrl);
+    } catch (err) {
+      alert(err instanceof Error ? err.message : String(err));
+      return;
+    }
+    saveDraft();
+    const firstAnchor = draft.anchors[0];
+    location.hash = `#/tour?p=preview&a=${encodeURIComponent(firstAnchor.id)}`;
+  });
+
+  // ---- Draft persistence (so "Back to admin" from preview restores state) ----
+
+  function saveDraft(): void {
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      if (convertedImageDataUrl) {
+        sessionStorage.setItem(DRAFT_IMAGE_KEY, convertedImageDataUrl);
+      }
+    } catch {
+      // Storage full; preview/restore best-effort.
+    }
+  }
+
+  function restoreDraft(): boolean {
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      const img = sessionStorage.getItem(DRAFT_IMAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw) as PropertyDraft;
+      Object.assign(draft, parsed);
+      fName.value    = draft.name;
+      fSlug.value    = draft.slug;
+      fAddress.value = draft.address;
+      fNrd.value     = String(draft.northRotationDeg);
+      fPpf.value     = String(draft.pixelsPerFoot);
+      if (img) {
+        convertedImageDataUrl = img;
+        canvasImg.src = img;
+        anchorSection.classList.remove('hidden');
+        uploadStatus.textContent = `Restored ${draft.imageWidth} x ${draft.imageHeight} px from your last session.`;
+        uploadStatus.style.color = '#2D75B2';
+      }
+      renderDots();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // Persist on every meaningful change.
+  for (const el of [fName, fSlug, fAddress, fNrd, fPpf]) {
+    el.addEventListener('input', saveDraft);
+  }
+
+  // Restore on mount.
+  restoreDraft();
 }
 
 interface NewAnchorResult { label: string; facingDeg: number; }

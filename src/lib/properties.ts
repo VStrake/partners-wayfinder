@@ -38,10 +38,40 @@ for (const path in modules) {
   properties[slug] = modules[path];
 }
 
+const PREVIEW_KEY = 'wayfinder:preview-property';
+const PREVIEW_IMG_KEY = 'wayfinder:preview-image';
+
 export function getProperty(slug: string): Property | undefined {
+  if (slug === 'preview') return getPreviewProperty();
   return properties[slug];
 }
 
 export function listProperties(): Property[] {
   return Object.values(properties).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getPreviewProperty(): Property | undefined {
+  try {
+    const raw = sessionStorage.getItem(PREVIEW_KEY);
+    const img = sessionStorage.getItem(PREVIEW_IMG_KEY);
+    if (!raw || !img) return undefined;
+    const parsed = JSON.parse(raw) as Property;
+    return { ...parsed, slug: 'preview', floorPlanImage: img };
+  } catch {
+    return undefined;
+  }
+}
+
+export function savePreviewProperty(p: Property, imageDataUrl: string): void {
+  try {
+    sessionStorage.setItem(PREVIEW_KEY, JSON.stringify(p));
+    sessionStorage.setItem(PREVIEW_IMG_KEY, imageDataUrl);
+  } catch (err) {
+    throw new Error('Could not save preview (image too large for browser session storage). Try a smaller floor plan.');
+  }
+}
+
+export function clearPreviewProperty(): void {
+  sessionStorage.removeItem(PREVIEW_KEY);
+  sessionStorage.removeItem(PREVIEW_IMG_KEY);
 }

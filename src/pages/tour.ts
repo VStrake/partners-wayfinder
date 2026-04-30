@@ -23,7 +23,7 @@ function escapeHtml(s: string): string {
 }
 
 function resolveAsset(p: string): string {
-  if (/^https?:\/\//.test(p)) return p;
+  if (/^(https?:|data:|blob:)/.test(p)) return p;
   const base = import.meta.env.BASE_URL || '/';
   const path = p.replace(/^\//, '');
   return base.endsWith('/') ? base + path : base + '/' + path;
@@ -94,6 +94,9 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
         <div class="font-serif font-bold text-midnight text-sm">${escapeHtml(property.name)}</div>
         <div class="text-midnight/70" id="status-line">at ${escapeHtml(anchor.label)}</div>
       </div>
+      ${property.slug === 'preview' ? `
+        <a href="#/admin" class="fixed top-3 right-20 z-40 bg-pepper text-white text-[11px] font-bold uppercase tracking-wide px-3 py-2 rounded shadow">&larr; Back to admin</a>
+      ` : ''}
 
       <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-steel">
         <div class="flex items-center justify-between px-3 pt-2 gap-2 flex-wrap">
