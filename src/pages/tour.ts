@@ -94,6 +94,11 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
         <div class="font-serif font-bold text-midnight text-sm">${escapeHtml(property.name)}</div>
         <div class="text-midnight/70" id="status-line">at ${escapeHtml(anchor.label)}</div>
       </div>
+      <div id="hud" class="fixed bottom-28 right-2 z-30 bg-black/65 text-white text-[10px] px-2 py-1 rounded font-mono leading-tight pointer-events-none">
+        <div>H: <span id="hud-h">--</span>&deg;</div>
+        <div>&Delta;: <span id="hud-d">--</span>&deg;</div>
+        <div>steps: <span id="hud-s">0</span></div>
+      </div>
       ${property.slug === 'preview' ? `
         <a href="#/admin" class="fixed top-3 right-20 z-40 bg-pepper text-white text-[11px] font-bold uppercase tracking-wide px-3 py-2 rounded shadow">&larr; Back to admin</a>
       ` : ''}
@@ -148,6 +153,9 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
   const northEl = document.getElementById('north') as HTMLElement;
   const cone = document.getElementById('cone') as HTMLElement;
   const modeToggle = document.getElementById('mode-toggle') as HTMLElement;
+  const hudH = document.getElementById('hud-h') as HTMLElement;
+  const hudD = document.getElementById('hud-d') as HTMLElement;
+  const hudS = document.getElementById('hud-s') as HTMLElement;
   const reanchorBtn = document.getElementById('reanchor') as HTMLButtonElement;
   const calOverlay = document.getElementById('cal-overlay') as HTMLElement;
   const calBtn = document.getElementById('cal-btn') as HTMLButtonElement;
@@ -229,15 +237,25 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
     });
   }
 
-  compass.on(() => scheduleRotationUpdate());
+  compass.on(() => {
+    scheduleRotationUpdate();
+    const h = compass.current();
+    hudH.textContent = h.toFixed(0);
+    hudD.textContent = hasAnchorHeading ? (((h - anchorHeading + 540) % 360 - 180)).toFixed(0) : '--';
+  });
 
   steps.on(() => {
-    if (!hasAnchorHeading) return;
+    if (!hasAnchorHeading) {
+      stepCount++;
+      hudS.textContent = String(stepCount);
+      return;
+    }
     const stride = STRIDE_FEET * ppf;
     const d = stepDeltaImage(compass.current(), anchorHeading, stride, anchor.facingDeg ?? 0);
     posX += d.x;
     posY += d.y;
     stepCount++;
+    hudS.textContent = String(stepCount);
     if (selectedTarget) {
       const dx = selectedTarget.x - posX;
       const dy = selectedTarget.y - posY;
@@ -299,13 +317,14 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
 
   setupPinchZoom(viewport, () => zoom, (z) => { zoom = z; applyImageTransform(); });
 
+  let calNudge1: ReturnType<typeof setTimeout> | null = null;
+  let calNudge2: ReturnType<typeof setTimeout> | null = null;
   calBtn.addEventListener('click', async () => {
     calBtn.disabled = true;
     calStatus.textContent = 'Requesting motion access...';
     const orientPerm = await compass.requestPermission();
     if (orientPerm === 'denied') {
-      calStatus.textContent = 'Motion access denied. The plan will not auto-rotate. Enable in iOS Settings > Safari > Motion & Orientation Access.';
-      setTimeout(() => hideCalOverlay(true), 1200);
+      calStatus.textContent = 'Motion access denied. Enable in iOS Settings > Safari > Motion & Orientation Access, then reload.';
       return;
     }
     if (orientPerm === 'unsupported') {
@@ -316,18 +335,36 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
     await steps.requestPermission();
     compass.start();
     steps.start();
-    calStatus.textContent = 'Reading compass...';
-    await waitForReading(compass, 4000);
-    if (compass.state.hasReading) {
+    calStatus.textContent = 'Hold the phone flat, facing the wall. Move slightly to wake the compass...';
+
+    // Auto-anchor on first heading reading. This is more robust than a fixed
+    // 4-second timeout: we just keep waiting for the compass to wake up.
+    let armed = true;
+    const off = compass.on(() => {
+      if (!armed) return;
+      armed = false;
       anchorHeading = compass.current();
       hasAnchorHeading = true;
-      const ext = compass.state.absolute ? '' : ' (relative; may drift)';
-      calStatus.textContent = `Calibrated at ${anchorHeading.toFixed(0)}deg${ext}.`;
-    } else {
-      calStatus.textContent = 'No heading yet. Try the figure-8 calibration motion. Continuing without auto-rotate.';
-    }
-    setTimeout(() => hideCalOverlay(false), 500);
-  }, { once: true });
+      if (calNudge1) clearTimeout(calNudge1);
+      if (calNudge2) clearTimeout(calNudge2);
+      const ext = compass.state.absolute ? '' : ' (relative; may drift indoors)';
+      calStatus.textContent = `Calibrated at ${anchorHeading.toFixed(0)} deg${ext}.`;
+      setTimeout(() => { hideCalOverlay(false); off(); }, 350);
+    });
+
+    calNudge1 = setTimeout(() => {
+      if (!hasAnchorHeading) {
+        calStatus.textContent = 'Still waiting for compass. Try moving the phone in a small figure-8.';
+      }
+    }, 2500);
+    calNudge2 = setTimeout(() => {
+      if (!hasAnchorHeading) {
+        calStatus.textContent = 'Compass not responding. Tap Calibrate again, or check that motion access is allowed in iOS Safari settings.';
+        calBtn.disabled = false;
+        calBtn.textContent = 'Try again';
+      }
+    }, 6500);
+  });
 
   function hideCalOverlay(motionDenied: boolean): void {
     calOverlay.style.display = 'none';
