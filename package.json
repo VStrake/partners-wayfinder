@@ -10,6 +10,7 @@
     "deploy": "npm run build && echo 'Push to main; Vercel auto-deploys.'"
   },
   "dependencies": {
+    "pdfjs-dist": "^5.7.284",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {

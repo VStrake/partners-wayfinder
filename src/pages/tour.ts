@@ -3,14 +3,15 @@ import { Compass } from '../lib/compass';
 import { StepCounter } from '../lib/stepCounter';
 import {
   mapRotationDeg,
+  northUpRotationDeg,
   imageWrapTransform,
   stepDeltaImage,
   arrowAngleToTarget,
   imageFrameAngleToTarget
 } from '../lib/transform';
 
-const DEFAULT_PIXELS_PER_METER = 50;
-const STRIDE_METERS = 0.75;
+const DEFAULT_PIXELS_PER_FOOT = 15;
+const STRIDE_FEET = 2.2;
 const MIN_ZOOM = 0.4;
 const MAX_ZOOM = 4;
 const DEFAULT_ZOOM = 1.8;
@@ -53,7 +54,7 @@ function showError(root: HTMLElement, msg: string): void {
 }
 
 function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void {
-  const ppm = property.pixelsPerMeter ?? DEFAULT_PIXELS_PER_METER;
+  const ppf = property.pixelsPerFoot ?? DEFAULT_PIXELS_PER_FOOT;
 
   root.innerHTML = `
     <div class="map-viewport" id="viewport">
@@ -170,23 +171,27 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
 
   function applyStageRotation(): void {
     const heading = compass.current();
+    const facing = anchor.facingDeg ?? 0;
     let rot: number;
     if (mode === 'north') {
-      rot = -property.northRotationDeg;
+      rot = northUpRotationDeg(property.northRotationDeg);
     } else if (hasAnchorHeading) {
-      rot = mapRotationDeg(heading, anchorHeading, property.northRotationDeg);
+      rot = mapRotationDeg(heading, anchorHeading, facing);
     } else {
       rot = 0;
     }
     stage.style.transform = `rotate(${rot}deg)`;
+    // North indicator: shows where real-north is on screen. Image-up's
+    // screen-direction after rotation R is R; real-north is at image-direction
+    // (-NRD), so its screen-direction is (R - NRD).
     northEl.style.transform = `rotate(${rot - property.northRotationDeg}deg)`;
 
-    // Facing cone: in heading-up mode it always points up (forward = up).
-    // In north-up mode it rotates to show the user's real facing direction
-    // relative to the fixed plan.
+    // Facing cone shows the user's real facing direction in screen-space.
+    // In heading-up mode that's always up (rotation 0). In north-up mode it
+    // rotates to show heading on a fixed plan.
     let coneRot = 0;
     if (mode === 'north' && hasAnchorHeading) {
-      coneRot = property.northRotationDeg + (heading - anchorHeading);
+      coneRot = property.northRotationDeg + facing + (heading - anchorHeading);
     }
     cone.style.transform = `rotate(${coneRot}deg)`;
 
@@ -205,7 +210,7 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
     } else {
       renderAngle = arrowAngleToTarget(
         posX, posY, selectedTarget.x, selectedTarget.y,
-        compass.current(), anchorHeading, property.northRotationDeg
+        compass.current(), anchorHeading, anchor.facingDeg ?? 0
       );
     }
     dirArrow.style.transform = `rotate(${renderAngle}deg)`;
@@ -225,16 +230,16 @@ function setupTour(root: HTMLElement, property: Property, anchor: Anchor): void 
 
   steps.on(() => {
     if (!hasAnchorHeading) return;
-    const stride = STRIDE_METERS * ppm;
-    const d = stepDeltaImage(compass.current(), anchorHeading, stride);
+    const stride = STRIDE_FEET * ppf;
+    const d = stepDeltaImage(compass.current(), anchorHeading, stride, anchor.facingDeg ?? 0);
     posX += d.x;
     posY += d.y;
     stepCount++;
     if (selectedTarget) {
       const dx = selectedTarget.x - posX;
       const dy = selectedTarget.y - posY;
-      const distM = Math.hypot(dx, dy) / ppm;
-      statusLine.textContent = `${stepCount} steps · ${distM.toFixed(1)} m to ${selectedTarget.label}`;
+      const distFt = Math.hypot(dx, dy) / ppf;
+      statusLine.textContent = `${stepCount} steps · ${distFt.toFixed(0)} ft to ${selectedTarget.label}`;
     } else {
       statusLine.textContent = `${stepCount} steps from ${anchor.label}`;
     }

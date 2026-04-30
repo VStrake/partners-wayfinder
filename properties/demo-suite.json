@@ -6,12 +6,12 @@
   "imageWidth": 1200,
   "imageHeight": 800,
   "northRotationDeg": 0,
-  "pixelsPerMeter": 50,
+  "pixelsPerFoot": 15,
   "anchors": [
-    { "id": "entrance",    "label": "Suite Entrance", "x": 200, "y": 150 },
-    { "id": "boardroom",   "label": "Boardroom",      "x": 480, "y": 170 },
-    { "id": "open-office", "label": "Open Office",    "x": 440, "y": 450 },
-    { "id": "break-room",  "label": "Break Room",     "x": 280, "y": 640 },
-    { "id": "office-1",    "label": "Office 1",       "x": 1030, "y": 160 }
+    { "id": "entrance",    "label": "Suite Entrance", "x": 200,  "y": 150, "facingDeg": 180 },
+    { "id": "boardroom",   "label": "Boardroom",      "x": 480,  "y": 170, "facingDeg": 0   },
+    { "id": "open-office", "label": "Open Office",    "x": 440,  "y": 450, "facingDeg": 0   },
+    { "id": "break-room",  "label": "Break Room",     "x": 280,  "y": 640, "facingDeg": 0   },
+    { "id": "office-1",    "label": "Office 1",       "x": 1030, "y": 160, "facingDeg": 0   }
   ]
 }

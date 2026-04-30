@@ -258,6 +258,23 @@
   border-radius: 3px;
   pointer-events: none;
 }
+.admin-canvas .placement-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: #ec4325;
+  pointer-events: none;
+  text-shadow: 0 0 3px #fff;
+}
 
 /* ---- Print sheet ---- */
 .print-sheet { background: #fff; padding: 24px; }

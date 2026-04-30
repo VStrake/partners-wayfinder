@@ -11,9 +11,12 @@ export class StepCounter {
   private trend: 'up' | 'down' = 'up';
   private lastStepAt = 0;
 
-  private readonly minStepIntervalMs = 320;
-  private readonly thresholdAboveMean = 1.6;
-  private readonly meanAlpha = 0.05;
+  // Tuned to be conservative: a real walking step takes ~500ms and produces
+  // a clear acceleration peak well above the resting mean. Lower thresholds
+  // here cause double-counting from arm swing / phone bob.
+  private readonly minStepIntervalMs = 420;
+  private readonly thresholdAboveMean = 3.0;
+  private readonly meanAlpha = 0.04;
 
   on(fn: StepListener): () => void {
     this.listeners.add(fn);

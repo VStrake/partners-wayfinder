@@ -3,6 +3,13 @@ export interface Anchor {
   label: string;
   x: number;
   y: number;
+  /**
+   * Direction (CW from image-up) the user is facing when standing at the
+   * marker on the wall and looking at the QR code. Default 0 means the
+   * QR is on the wall in the image-up direction from the anchor.
+   * Use 90 for east-facing, 180 for south-facing, 270 for west-facing.
+   */
+  facingDeg?: number;
 }
 
 export interface Property {
@@ -13,7 +20,8 @@ export interface Property {
   imageWidth: number;
   imageHeight: number;
   northRotationDeg: number;
-  pixelsPerMeter?: number;
+  /** Image pixels per real-world foot. Used by the step counter. */
+  pixelsPerFoot?: number;
   anchors: Anchor[];
 }
 

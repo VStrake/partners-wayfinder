@@ -1,0 +1,13 @@
+{
+  "slug": "test-room",
+  "name": "Test Room (Calibration)",
+  "address": "Any room you can stand in",
+  "floorPlanImage": "/floorplans/test-room.svg",
+  "imageWidth": 1200,
+  "imageHeight": 900,
+  "northRotationDeg": 0,
+  "pixelsPerFoot": 30,
+  "anchors": [
+    { "id": "marker", "label": "Marker Wall", "x": 600, "y": 150, "facingDeg": 0 }
+  ]
+}
